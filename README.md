@@ -90,16 +90,6 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-**Hoặc dùng Setup Script tự động:**
-
-```bash
-# macOS/Linux
-./setup.sh
-
-# Windows
-setup.bat
-```
-
 ### 3. Các thư viện cần thiết
 
 - `pygame`: Giao diện đồ họa
@@ -110,28 +100,6 @@ setup.bat
 
 ### 4. Kiểm tra cài đặt
 
-```bash
-# Chạy quick test để verify
-python3 quick_test.py
-```
-
-**Lưu ý cho macOS:**
-
-- Nếu gặp lỗi `pip: command not found`, dùng `python3 -m pip` thay vì `pip`
-- Nếu gặp lỗi với tensorflow, có thể cần cài Rosetta 2 (cho Mac M1/M2):
-  ```bash
-  softwareupdate --install-rosetta
-  ```
-
-## Sử Dụng
-
-**Lưu ý:** Đảm bảo đã kích hoạt virtual environment trước khi chạy:
-
-```bash
-source venv/bin/activate  # macOS/Linux
-# hoặc
-venv\Scripts\activate     # Windows
-```
 
 ### 1. Chạy Game với GUI
 
@@ -187,14 +155,16 @@ Script này sẽ:
 
 **Đặc điểm:**
 
-- Độ sâu tìm kiếm: 3-4 levels
+- Độ sâu tìm kiếm: 2 levels
 - Sử dụng Alpha-Beta Pruning để cắt tỉa
-- Heuristic evaluation function đánh giá:
-  - Chuỗi 5 quân: 100,000 điểm
-  - Chuỗi 4 quân: 10,000 điểm
-  - Chuỗi 3 quân: 1,000 điểm
-  - Chuỗi 2 quân: 100 điểm
-- Tối ưu hóa: Chỉ xét các nước đi gần quân cờ đã có (radius=2)
+- Heuristic evaluation function:
+  - 5 quân liên tiếp: 100,000 điểm
+  - 4 quân + 1 ô trống: 50,000 điểm
+  - 3 quân + 2 ô trống: 5,000 điểm
+  - 2 quân + 3 ô trống: 500 điểm
+  - 1 quân + 4 ô trống: 50 điểm
+  - Đe doạ từ đối thủ được phạt mạnh (4 quân của đối thủ: -80,000; 3 quân: -6,000, v.v.)
+- Tối ưu hóa: Chỉ xét các nước đi gần quân cờ đã có (radius=1)
 
 **Độ phức tạp:**
 
@@ -301,113 +271,3 @@ Tạo video thuyết trình (tối đa 15 phút) bao gồm:
 5. Kết quả evaluation
 6. Kết luận và hướng phát triển
 
-## Troubleshooting
-
-### macOS - Common Issues
-
-#### 1. `pip: command not found`
-
-**Giải pháp:** Dùng `python3 -m pip` thay vì `pip`
-
-```bash
-python3 -m pip install -r requirements.txt
-```
-
-#### 2. Virtual environment không kích hoạt được
-
-**Giải pháp:** Đảm bảo bạn đang ở đúng thư mục
-
-```bash
-cd /Applications/homework/btl2-ai
-python3 -m venv venv
-source venv/bin/activate
-
-# Bạn sẽ thấy (venv) xuất hiện ở đầu dòng lệnh
-(venv) ➜ btl2-ai
-```
-
-#### 3. Lỗi khi cài TensorFlow trên Mac M1/M2
-
-**Giải pháp 1:** Cài Rosetta 2
-
-```bash
-softwareupdate --install-rosetta
-```
-
-**Giải pháp 2:** Dùng TensorFlow phiên bản cho Apple Silicon
-
-```bash
-python3 -m pip install tensorflow-macos
-python3 -m pip install tensorflow-metal
-```
-
-**Giải pháp 3 (tạm thời):** Skip TensorFlow nếu chỉ test Minimax
-
-```bash
-# Chỉnh sửa requirements.txt, comment dòng tensorflow
-# tensorflow==2.15.0  # Comment dòng này
-
-# Sau đó cài các package còn lại
-python3 -m pip install pygame numpy scikit-learn matplotlib
-```
-
-#### 4. Pygame không hiển thị window
-
-**Giải pháp:** Cài đặt pygame đúng cách
-
-```bash
-python3 -m pip uninstall pygame
-python3 -m pip install pygame
-```
-
-Nếu vẫn lỗi, thử:
-
-```bash
-brew install sdl2 sdl2_image sdl2_ttf sdl2_mixer
-python3 -m pip install pygame
-```
-
-#### 5. Permission denied khi chạy setup.sh
-
-**Giải pháp:** Cấp quyền thực thi
-
-```bash
-chmod +x setup.sh
-./setup.sh
-```
-
-#### 6. `No module named 'numpy'` sau khi cài
-
-**Giải pháp:** Đảm bảo virtual environment được kích hoạt
-
-```bash
-# Kích hoạt lại venv
-source venv/bin/activate
-
-# Kiểm tra xem đang dùng python nào
-which python3
-
-# Nên hiển thị: /Applications/homework/btl2-ai/venv/bin/python3
-
-# Cài lại trong venv
-python3 -m pip install -r requirements.txt
-```
-
-### Kiểm Tra Cài Đặt
-
-Chạy lệnh sau để kiểm tra:
-
-```bash
-python3 -c "import pygame, numpy; print('✓ Dependencies OK')"
-```
-
-Nếu không có lỗi, bạn đã sẵn sàng!
-
-### Cần Thêm Trợ Giúp?
-
-Tham khảo các file hướng dẫn khác:
-
-- `QUICKSTART.md` - Hướng dẫn nhanh
-- `USAGE.md` - Hướng dẫn chi tiết
-- `START_HERE.txt` - Getting started guide
-# btl2-ai
